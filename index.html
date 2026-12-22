@@ -65,6 +65,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 .yes{color:var(--jade);font-weight:800}.no{color:var(--red);font-weight:800}
 dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;margin:0}dt{font-weight:800}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-size:18px}.stack td[data-l]::before{content:attr(data-l)": ";font-weight:800}}
+.arm{display:inline-grid;grid-template-columns:repeat(2,48px);gap:4px;vertical-align:middle;margin:8px 10px 0 0}.arm button{padding:0;font-size:22px;background:#0d403d}.arm button[aria-pressed=true]{background:#ffc36b;color:#2b0a0f}
 .small{font-size:15px;color:var(--mut)}
 </style>
 </head>
@@ -101,7 +102,7 @@ dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;
 <div class="dots" id="dots"></div><div id="st"></div></div>
 </div>
 </div></header>
-<nav class="nav"><div><a href="#try">Пісочниця</a><a href="#me">Чи варто мені</a><a href="#open">Відкрити</a><a href="#charge">Зарядити</a><a href="#rules">Правила</a><a href="#run">Забіг</a><a href="#tips">Поради</a><a href="#rooms">Кімнати</a><a href="#words">Словник</a></div></nav>
+<nav class="nav"><div><a href="#try">Пісочниця</a><a href="#me">Чи варто мені</a><a href="#open">Відкрити</a><a href="#charge">Зарядити</a><a href="#place">Куди ставити</a><a href="#rules">Правила</a><a href="#run">Забіг</a><a href="#tips">Поради</a><a href="#rooms">Кімнати</a><a href="#words">Словник</a></div></nav>
 
 <section class="sand" id="try"><div class="in"><h2>Пісочниця: збери свій храм</h2>
 <div class="sb"><div id="msg" aria-live="polite"></div>
@@ -112,7 +113,7 @@ dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;
 <div class="row"><button id="sx">Закрити храм</button><span>зламає</span><button id="r0" aria-label="Менше">−</button><b id="rn">6</b><button id="r1" aria-label="Більше">+</button></div>
 <label><input type="checkbox" id="sw" checked>Показувати, що храм може зламати</label>
 <label><input type="checkbox" id="sf">Ставити будь-куди, без правил</label></div></div>
-<p class="small" style="color:#a9ccc7;margin-top:14px">Правила сусідства взяті з планера Sulo, не з самої гри. Для кімнати з ключем точних правил сусідства в гайдах немає, тому тут вона з'єднується з усім. У грі надійніше підвести до неї дорогу. На готовій схемі D1REST усі з'єднання збіглися з планером. Поломка тут спрощена: випадкова серед кімнат, без яких решта храму лишається зв'язаною.</p></div></section>
+<p class="small" style="color:#a9ccc7;margin-top:14px">Правила для дороги звірено зі скрінами гри, пари кімнат узято з планера Sulo. Форму вже поставлених доріг пісочниця не пам'ятає: у грі Генератор стає лише навпроти виходу дороги. Для кімнати з ключем точних правил сусідства в гайдах немає, тому тут вона з'єднується з усім. У грі надійніше підвести до неї дорогу. На готовій схемі D1REST усі з'єднання збіглися з планером. Поломка тут спрощена: випадкова серед кімнат, без яких решта храму лишається зв'язаною.</p></div></section>
 
 <section class="me" id="me"><div class="in"><h2>Чи варто це тобі</h2>
 <div class="two"><div>
@@ -138,6 +139,15 @@ dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;
 <div><h3>Як зробити табличку самому</h3><ol><li>Orb of Transmutation, глянь на мод.</li><li>Немає? Orb of Augmentation.</li><li>Немає? Orb of Alchemy.</li><li>Все одно немає? Перекуй 3 таблички в 1 і спробуй знову.</li></ol>
 <h3>Який тір карт</h3><p><span class="g">Гайд</span> Поки будуєш, будь-який, хоч T5. Коли змійка готова, тільки <b>T16</b>: храм стає рівня 81, а з рідкісних монстрів падають бази рівня 82, вони набагато дорожчі.</p></div>
 </div></div></section>
+
+<section id="place"><div class="in"><h2>Куди гра дозволяє ставити</h2><div class="two">
+<div><h3>Дорога (Path)</h3><p>На картці намальовано, куди в неї виходи. <b>Повернути картку не можна.</b> Клітинка світиться, якщо хоча б один вихід картки дивиться на сусідню дорогу. Чи має вихід сама та дорога, байдуже.</p><p><b>Від кімнати дорогу не почати</b>, лише від іншої дороги. Картка з виходами вгору-ліворуч і вгору-праворуч не продовжить дорогу вгору: їй потрібна дорога над собою.</p></div>
+<div><h3>Звичайна кімната</h3><p>Стає біля <b>будь-якої дороги</b>, навіть з боку стінки, або біля кімнати, з якою вона взаємодіє: одна покращує чи змінює іншу. Пари дивись у пісочниці.</p><p><b>Запечатане сховище</b> не взаємодіє ні з ким, тому стає тільки біля дороги.</p></div>
+<div><h3>Генератор (Dynamo)</h3><p>Стає лише там, куди <b>дивиться вихід дороги</b>. Далі від нього йдуть тільки Чаклун або Жертовна камера. Тому не став його на кінець дороги, яку ще треба вести.</p></div>
+<div><h3>Як дійти до Архітектора</h3><p>Він з'єднується з будь-чим поруч: досить поставити дорогу чи кімнату на клітинку, що торкається його боком. Кутом не рахується.</p><p>Кінець шляху завжди лишай <b>дорогою</b>, а кімнати став збоку. Кімнату на кінець став лише тоді, коли вона вже торкається Архітектора.</p></div></div>
+<h3 style="margin-top:18px">Назва на картці інша, ніж у гайдах</h3><p>Картка показує назву першого рівня:</p>
+<dl><dt>Guardhouse</dt><dd>Гарнізон</dd><dt>Commander's Chamber</dt><dd>Командир</dd><dt>Depot</dt><dd>Збройова</dd><dt>Bronzeworks</dt><dd>Кузня</dd><dt>Workshop</dt><dd>Майстерня големів</dd><dt>Spymaster's Study</dt><dd>Шпигун</dd><dt>Dynamo</dt><dd>Генератор</dd><dt>Chamber of Souls</dt><dd>Алхімічна лабораторія</dd><dt>Thaumaturge's Laboratory</dt><dd>Чаклун</dd><dt>Crimson Hall</dt><dd>Камера осквернення</dd><dt>Altar of Sacrifice</dt><dd>Жертовна камера</dd><dt>Prosthetic Research</dt><dd>Лабораторія плоті</dd><dt>Surgeon's Ward</dt><dd>Хірург плоті</dd><dt>Sealed Vault</dt><dd>Запечатане сховище</dd></dl>
+<p class="small" style="margin-top:14px">Правила для дороги, Dynamo й Chamber of Souls звірено зі скрінами гри 1.0 від 22.12.2026. Решта за <a href="https://pathofexile2.wiki.fextralife.com/How_to_Build_Temples">Fextralife</a>, <a href="https://sulozor.github.io/#/mechanics">Sulo</a> та <a href="https://github.com/ex3ma1/atziri-temple-assistant">Atziri Temple Assistant</a>.</p></div></section>
 
 <section id="rules"><div class="in"><h2>Чотири правила, на яких усе тримається</h2><div class="two">
 <div><h3>Кільце ламається в одному місці</h3><p><span class="g">Гайд</span> Нову кімнату чіпляєш так, щоб вона з'єдналася і з ланцюгом, і з дорогою. Храм зламає щось одне. Зникла дорога: ланцюг виріс. Зникла кімната: ти там, де був. Одна кімната це шанс 50%, три кімнати на розі це 25%.</p></div>
@@ -254,13 +264,14 @@ let sv={s:0,m:{}};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem(key)||
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(sv))}catch(e){}};
 const H=33,X=(a,b)=>310+H*(a-b),Y=(a,b)=>48+H*(a+b);
 const ic=(k,x,y,s)=>`<use href="#i-${k}" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"/>`;
+const door=()=>`<line x1="${X(4,8)}" y1="${Y(4,8)}" x2="${X(4,9)}" y2="${Y(4,9)}" stroke="#d9b877" stroke-width="9"/><circle cx="${X(4,9)}" cy="${Y(4,9)}" r="25" fill="#3a3012" stroke="#ffc36b" stroke-width="2"/><text x="${X(4,9)}" y="${Y(4,9)+5}" fill="#fff" style="font-size:16px">вхід</text>`;
 const dia=(x,y,r)=>`M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z`;
 let cur={};
 const draw=()=>{const t=T[sv.s];cur={};const mark=(l,k)=>l.forEach(([p,r])=>{cur[p]=Object.assign(cur[p]||{},{r},k)});
 mark(t.c,{});mark(t.n,{nw:1});mark(t.a,{});mark(t.x||[],{br:1,nw:0});t.junk.forEach(([p])=>{if(cur[p])cur[p].j=1});cur['48']={r:'P',en:1};
-let o='';for(let b=0;b<9;b++)for(let a=0;a<9;a++){const p=''+a+b,c=cur[p],x=X(a,b),y=Y(a,b);
+let o=door();for(let b=0;b<9;b++)for(let a=0;a<9;a++){const p=''+a+b,c=cur[p],x=X(a,b),y=Y(a,b);
 if(!c){o+=`<path d="${dia(x,y,29)}" fill="${p===t.from?'#5a4a1c':'#37090f'}" stroke="#6b2a33"/>`;if(p===t.from)o+=`<text x="${x}" y="${y+7}" fill="#e0c88c" style="font-size:17px">був</text>`;continue}
-const z=R[c.r],k=c.r==='Al2'?'Al':c.r;o+=`<g class="c" data-p="${p}"><path d="${dia(x,y,29)}" fill="${c.br?'#8c1722':z[2]}" stroke="${c.br?'#ff4d5a':c.nw?'#ffc36b':c.j?'#e8cfc9':'#a68a55'}" stroke-width="${c.nw||c.br?4:c.j?2:1.5}" ${c.j&&!c.nw?'stroke-dasharray="5 4"':''}/>${c.en?`<text x="${x}" y="${y+6}" fill="#fff" style="font-size:17px">вхід</text>`:k==='P'?'':ic(k,x,y,39)}${c.br?`<text x="${x}" y="${y+11}" fill="#fff" style="font-size:34px;paint-order:stroke;stroke:#8c1722;stroke-width:5px">✕</text>`:''}${c.r==='Al2'?`<circle cx="${x+15}" cy="${y+12}" r="10" fill="#ffc36b"/><text x="${x+15}" y="${y+18}" fill="#2b0a0f" style="font-size:16px">2</text>`:''}</g>`}
+const z=R[c.r],k=c.r==='Al2'?'Al':c.r;o+=`<g class="c" data-p="${p}"><path d="${dia(x,y,29)}" fill="${c.br?'#8c1722':z[2]}" stroke="${c.br?'#ff4d5a':c.nw?'#ffc36b':c.j?'#e8cfc9':'#a68a55'}" stroke-width="${c.nw||c.br?4:c.j?2:1.5}" ${c.j&&!c.nw?'stroke-dasharray="5 4"':''}/>${k==='P'?'':ic(k,x,y,39)}${c.br?`<text x="${x}" y="${y+11}" fill="#fff" style="font-size:34px;paint-order:stroke;stroke:#8c1722;stroke-width:5px">✕</text>`:''}${c.r==='Al2'?`<circle cx="${x+15}" cy="${y+12}" r="10" fill="#ffc36b"/><text x="${x+15}" y="${y+18}" fill="#2b0a0f" style="font-size:16px">2</text>`:''}</g>`}
 o+=`<path d="${dia(X(4,-1),Y(4,-1),29)}" fill="#5a1420" stroke="#ffc36b" stroke-width="2"/>${ic('Atz',X(4,-1),Y(4,-1),46)}`;
 $('map').innerHTML=o;
 $('st').innerHTML=`<h2>${t.t}</h2><ul>${t.h.map(q=>`<li>${q}</li>`).join('')}</ul>`+(t.m?`<p style="margin:12px 0 0"><b>Медальйони про запас</b> (познач зібрані):</p>`+t.m.map((q,i)=>`<label><input type="checkbox" id="m${sv.s}-${i}" ${sv.m[sv.s+'-'+i]?'checked':''}>${q}</label>`).join(''):'');
@@ -271,7 +282,7 @@ if(!T[sv.s])sv.s=0;
 $('prev').onclick=()=>go(sv.s-1);$('next').onclick=()=>go(sv.s+1);
 $('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('st').onchange=e=>{sv.m[e.target.id.slice(1)]=e.target.checked;save()};
-$('map').onclick=e=>{const g=e.target.closest('g.c');if(!g)return;const c=cur[g.dataset.p],z=R[c.r];$('info').innerHTML=`<b>${c.en?'Вхід у храм':z[1]}</b>${z[3]?'. '+z[3]+'.':''}${c.br?' <b>Ця клітинка має зламатися.</b>':c.j?' Тут це сміття, втратити не шкода.':''}`};
+$('map').onclick=e=>{const g=e.target.closest('g.c');if(!g)return;const c=cur[g.dataset.p],z=R[c.r];$('info').innerHTML=`<b>${c.en?'Перша дорога від входу':z[1]}</b>${z[3]?'. '+z[3]+'.':''}${c.br?' <b>Ця клітинка має зламатися.</b>':c.j?' Тут це сміття, втратити не шкода.':''}`};
 $('rt').innerHTML=Object.entries(R).filter(([k])=>!['Al2','P','Ar'].includes(k)).map(([k,z])=>`<tr><td class="rm"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#i-${k}"/></svg><b>${z[1]}</b></td><td>${z[3]}${z[4]?', '+z[4]:''}</td><td data-l="Покращує">${z[5]}</td></tr>`).join('');
 draw();
 // ---- пісочниця: правила сусідства за планером Sulo ----
@@ -287,16 +298,19 @@ const links=(g,p)=>g[p]?nb(p).filter(q=>g[q]&&joined(eff(g,p),eff(g,q))):[];
 const reach=(g,skip)=>{const s=new Set(['48']),q=['48'];while(q.length)for(const n of links(g,q.pop()))if(n!==skip&&!s.has(n)){s.add(n);q.push(n)}return s};
 // може зламатися: без цієї клітинки решта храму лишається зв'язаною
 const weak=g=>{const all=reach(g),o=[];for(const p in g){if(p==='48'||g[p]==='Ar')continue;if(!all.has(p)||g[p]==='Ke'||reach(g,p).size===all.size-1)o.push(p)}return o};
+let arms=[1,1,1,1]; // виходи картки дороги: ↗ ↘ ↙ ↖
+const side=p=>{const a=+p[0],b=+p[1];return[[a,b-1],[a+1,b],[a,b+1],[a-1,b]].map(q=>q.join(''))};
 const why=(g,k,p)=>{ // '' = можна, інакше причина
 if(g[p])return'Клітинка зайнята.';
 if(k==='Ar')return+p[1]>3?'Архітектор стає лише у верхніх чотирьох рядах.':'';
 if(k==='Ke')return'';
 const ns=nb(p).filter(q=>g[q]&&g[q]!=='Ar'&&g[q]!=='Ke');
 if(!ns.length)return'Поруч нічого немає. Став біля дороги або кімнати, що підходить.';
+if(k==='P'){const n=side(p);return n.some((q,i)=>arms[i]&&g[q]==='P')?'':n.some(q=>g[q]==='P')?'Жоден вихід цієї картки не дивиться на сусідню дорогу, а повернути її не можна.':'Дорогу можна вести лише від іншої дороги, не від кімнати.'}
 if(k==='Sa'&&Object.values(g).includes('Sa'))return'Жертовна камера в храмі може бути лише одна.';
 if(k==='Ge'&&!ns.some(q=>g[q]==='P'))return'Генератор ставиться тільки біля дороги.';
 let r='';
-for(const q of ns){const x=eff(g,q);if(k==='P'||x==='P')return'';
+for(const q of ns){const x=eff(g,q);if(x==='P')return'';
 if(!LINK[k].split(' ').includes(x)||(k==='C'&&x==='L')){r=r||`${N2[k][1]} не з'єднується з сусідом: ${N2[x][1]}.`;continue}
 if(CAP[k]?.[x])return'';
 const c=CAP[x]?.[k];if(!c)return'';
@@ -317,18 +331,19 @@ const set=o=>{undo.push(g);if(undo.length>60)undo.shift();g=o;keep();sand()};
 const nm=k=>N2[k][1],sh=k=>nm(k).split(' (')[0];
 const PAL=[['P','Дорога'],['Ga','Гарнізон'],['C','Командир'],['A','Збройова'],['S','Кузня'],['Go','Големи'],['Sp','Шпигун'],['Al','Алхімія'],['Th','Чаклун'],['Co','Оскверн.'],['Sa','Жертовна'],['Ge','Генератор'],['Sy','Лаб. плоті'],['Fs','Хірург'],['Va','Сховище'],['Ke','Ключ'],['Ar','Архітектор'],['del','Стерти']];
 const about=p=>{const k=eff(g,p),l=links(g,p),ok=reach(g).has(p),w=weak(g).includes(p),e=p==='48';
-return `<b>${e?'Вхід у храм':nm(k)}.</b> `+(!ok?'<b>Відрізана</b>: від входу сюди не пройти. ':e?'':l.length===1&&k!=='Ar'&&p!=='40'?'<b>Тупик</b>: з\'єднана лише з однією сусідкою. ':'Прохідна. ')+(l.length?'З\'єднана з: '+l.map(q=>q==='48'?'Вхід':sh(eff(g,q))).join(', ')+'. ':'')+(e||k==='Ar'?'':k==='Ke'?'Після проходження зникає.':w?'Храм може її зламати.':'Храм її не чіпатиме, бо на ній тримаються інші.')+(e?'':` <button id="rmv" data-p="${p}">Прибрати</button>`)};
+return `<b>${e?'Перша дорога від входу':nm(k)}.</b> `+(!ok?'<b>Відрізана</b>: від входу сюди не пройти. ':e?'':l.length===1&&k!=='Ar'&&p!=='40'?'<b>Тупик</b>: з\'єднана лише з однією сусідкою. ':'Прохідна. ')+(l.length?'З\'єднана з: '+l.map(q=>q==='48'?'Перша дорога':sh(eff(g,q))).join(', ')+'. ':'')+(e||k==='Ar'?'':k==='Ke'?'Після проходження зникає.':w?'Храм може її зламати.':'Храм її не чіпатиме, бо на ній тримаються інші.')+(e?'':` <button id="rmv" data-p="${p}">Прибрати</button>`)};
 const hint=()=>{if(!tool)return'<b>Обери кімнату</b> з іконок, і на мапі засвітиться, куди її можна поставити. Або натисни на кімнату на мапі, щоб дізнатися про неї.';
 if(tool==='del')return'<b>Стирання.</b> Натискай на кімнати, щоб прибрати їх.';
 if(tool==='Ke')return`<b>${nm('Ke')}.</b> З'єднується з усім. Постав біля дороги до Атзірі: спершу треба пройти цю кімнату, потім відчиняться двері. У грі місця на вибір пропонує консоль Архітектора.`;
 let a=0,b=0;for(let p of cells)if(allowed(p)){links({...g,[p]:tool},p).length>1?a++:b++}
-const c=tool==='P'||tool==='Ar'?'з усім':[...new Set(['дорога',...LINK[tool].split(' ').filter(Boolean).map(sh)])].join(', ');
+if(tool==='P')return`<b>Дорога.</b> Познач виходи, які намальовано на картці:<br><span class="arm">${[[3,'↖','вгору ліворуч'],[0,'↗','вгору праворуч'],[2,'↙','вниз ліворуч'],[1,'↘','вниз праворуч']].map(([i,t,n])=>`<button data-arm="${i}" aria-label="Вихід ${n}" aria-pressed="${!!arms[i]}">${t}</button>`).join('')}</span>${a+b?`Підходить клітинок: <b>${a+b}</b>.`:'<b>Ставити нікуди.</b>'}`;
+const c=tool==='Ar'?'з усім':[...new Set(['дорога',...LINK[tool].split(' ').filter(Boolean).map(sh)])].join(', ');
 return `<b>${nm(tool)}.</b> З'єднується: ${c}. `+(a+b?`Можна поставити: прохід <b>${a}</b>, тупик <b>${b}</b>.`:'<b>Зараз ставити нікуди.</b> Додай дорогу або кімнату, що підходить.')};
 const cells=[];for(let b=0;b<9;b++)for(let a=0;a<9;a++)cells.push(''+a+b);
 const atz=all=>{const k=Object.keys(g).find(p=>g[p]==='Ke'),d=all.has('40');
 return k&&all.has(k)&&d?'<b>відкритий</b>. Спершу зайди в кімнату з ключем, потім до дверей.':'<b>закритий</b>: '+[!k?'немає кімнати з ключем':all.has(k)?'':'до кімнати з ключем немає дороги',d?'':'немає дороги до дверей Атзірі'].filter(Boolean).join(', ')+'.'};
 const allowed=p=>!g[p]&&tool&&tool!=='del'&&($('sf').checked||!why(g,tool,p));
-const sand=()=>{const all=reach(g),wk=$('sw').checked?weak(g):[],on=tool&&tool!=='del';let o='',dead=0,cut=0,n=0;
+const sand=()=>{const all=reach(g),wk=$('sw').checked?weak(g):[],on=tool&&tool!=='del';let o=door(),dead=0,cut=0,n=0;
 for(const p of cells){if(g[p])continue;const x=X(+p[0],+p[1]),y=Y(+p[0],+p[1]),ok=allowed(p);
 if(ok){const l=links({...g,[p]:tool},p).length,t=l>1;
 o+=`<g class="c ok" data-p="${p}"><path d="${dia(x,y,29)}" fill="${t?'#1f9a78':l?'#b8860f':'#2b5f8f'}" stroke="${t?'#9dffe0':l?'#ffe08f':'#8cc4f2'}" stroke-width="3"/><g class="gh">${use(tool,x,y,44)}</g></g>`}
@@ -338,25 +353,25 @@ for(const p in g)for(const q of links(g,p))if(p<q)o+=ln(X(+p[0],+p[1]),Y(+p[0],+
 if(g['40'])o+=ln(X(4,0),Y(4,0),X(4,-1),Y(4,-1));
 for(const p in g){const x=X(+p[0],+p[1]),y=Y(+p[0],+p[1]),k=eff(g,p),en=p==='48',l=links(g,p).length,off=!all.has(p),d=!en&&k!=='Ar'&&!off&&l===1&&p!=='40';
 if(!en&&k!=='P'&&k!=='Ar')n++;if(d)dead++;if(off)cut++;
-o+=`<g class="c" data-p="${p}"><title>${en?'Вхід':nm(k)}</title><path d="${dia(x,y,27)}" fill="${N2[k][2]}" stroke="${off?'#ff4d5a':d?'#ffc36b':p===pick?'#fff':'#a68a55'}" stroke-width="${off||d||p===pick?5:2}"/>${en?`<text x="${x}" y="${y+6}" fill="#fff" style="font-size:16px">вхід</text>`:k==='P'?'':use(k,x,y,38)}${wk.includes(p)?`<circle cx="${x}" cy="${y-20}" r="7" fill="#ff4d5a" stroke="#fff" stroke-width="2"/>`:''}</g>`}
+o+=`<g class="c" data-p="${p}"><title>${en?'Перша дорога від входу':nm(k)}</title><path d="${dia(x,y,27)}" fill="${N2[k][2]}" stroke="${off?'#ff4d5a':d?'#ffc36b':p===pick?'#fff':'#a68a55'}" stroke-width="${off||d||p===pick?5:2}"/>${k==='P'?'':use(k,x,y,38)}${wk.includes(p)?`<circle cx="${x}" cy="${y-20}" r="7" fill="#ff4d5a" stroke="#fff" stroke-width="2"/>`:''}</g>`}
 o+=`<path d="${dia(X(4,-1),Y(4,-1),29)}" fill="#5a1420" stroke="#ffc36b" stroke-width="3"/>`+use('Atz',X(4,-1),Y(4,-1),46);
 $('map2').innerHTML=o;$('stat').innerHTML=`Кімнат без доріг: <b>${n}</b>. Тупиків: <b>${dead}</b>. Відрізаних: <b>${cut}</b>.<br>Шлях до Атзірі: ${atz(all)}`;
 document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tool));
 $('su').disabled=!undo.length;$('rn').textContent=rnd};
 $('pal').innerHTML=PAL.map(([k,t])=>`<button data-k="${k}" title="${k==='del'?t:nm(k)}"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#i-${k}"/></svg><span>${t}</span></button>`).join('');
 $('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=tool===b.dataset.k?'':b.dataset.k;pick='';sand();say(hint())};
-const wipe=p=>{if(p==='48')return say('Вхід прибрати не можна.');const w=sh(eff(g,p)),o={...g};delete o[p];pick='';set(o);say(`Прибрано: ${w}. Якщо помилився, натисни «Скасувати».`)};
+const wipe=p=>{if(p==='48')return say('Першу дорогу біля входу прибрати не можна.');const w=sh(eff(g,p)),o={...g};delete o[p];pick='';set(o);say(`Прибрано: ${w}. Якщо помилився, натисни «Скасувати».`)};
 $('map2').onclick=e=>{const q=e.target.closest('g.c');if(!q)return;const p=q.dataset.p;
 if(g[p]){if(tool==='del')return wipe(p);pick=p;sand();return say(about(p))}
 pick='';if(!tool||tool==='del')return say(hint());
 const w=$('sf').checked?'':why(g,tool,p);if(w)return say('<b>Сюди не можна.</b> '+w);
 const o={...g};if(tool==='Ar'||tool==='Ke')for(const k in o)if(o[k]===tool)delete o[k];o[p]=tool;set(o);say(`Поставлено. ${hint()}`)};
 $('map2').oncontextmenu=e=>{const q=e.target.closest('g.c');if(q&&g[q.dataset.p]){e.preventDefault();wipe(q.dataset.p)}};
-$('msg').onclick=e=>{if(e.target.id==='rmv')wipe(e.target.dataset.p)};
+$('msg').onclick=e=>{const m=e.target.dataset.arm;if(m){arms[m]=arms[m]?0:1;sand();say(hint());$('msg').querySelector(`[data-arm="${m}"]`).focus();return}if(e.target.id==='rmv')wipe(e.target.dataset.p)};
 $('su').onclick=()=>{if(undo.length){g=undo.pop();pick='';keep();sand();say('Повернув попередній стан.')}};
 $('sc').onclick=()=>{pick='';set({48:'P'});say('Порожній храм. Почни від входу.')};
-$('ss').innerHTML='<option value="">Завантажити крок гайда…</option>'+'<option value="r">Приклад: ключ і Атзірі</option>'+T.map((t,i)=>`<option value="${i}">${i+1}. ${t.t}</option>`).join('');
-$('ss').onchange=e=>{if(e.target.value==='')return;if(e.target.value==='r'){e.target.value='';pick='';const o={22:'Ar',51:'Ke'};for(let b=0;b<9;b++)o['4'+b]='P';set(o);return say('<b>Приклад рашу.</b> Пряма дорога від входу до Атзірі, поруч кімната з ключем. Прибери ключ або шматок дороги й подивись, як закриється шлях.')}const i=+e.target.value;pick='';set(preset(i));say(`Завантажено крок ${i+1}: ${T[i].t}. Спробуй закрити храм і подивись, що зламається.`);e.target.value=''};
+$('ss').innerHTML='<option value="">Завантажити крок гайда…</option>'+'<option value="r">Приклад: ключ і Атзірі</option><option value="d">Приклад: дорога до Архітектора</option>'+T.map((t,i)=>`<option value="${i}">${i+1}. ${t.t}</option>`).join('');
+$('ss').onchange=e=>{if(e.target.value==='')return;if(e.target.value==='r'){e.target.value='';pick='';const o={22:'Ar',51:'Ke'};for(let b=0;b<9;b++)o['4'+b]='P';set(o);return say('<b>Приклад рашу.</b> Пряма дорога від входу до Атзірі, поруч кімната з ключем. Прибери ключ або шматок дороги й подивись, як закриється шлях.')}if(e.target.value==='d'){e.target.value='';pick='';tool='P';arms=[1,0,0,1];set({48:'P',47:'P',37:'P',36:'P',35:'P',34:'P',33:'P',23:'P',11:'Ar'});return say('<b>До Архітектора дві клітинки.</b> '+hint())}const i=+e.target.value;pick='';set(preset(i));say(`Завантажено крок ${i+1}: ${T[i].t}. Спробуй закрити храм і подивись, що зламається.`);e.target.value=''};
 $('sw').onchange=$('sf').onchange=()=>{sand();say(hint())};
 $('r0').onclick=()=>{rnd=Math.max(1,rnd-1);sand()};$('r1').onclick=()=>{rnd=Math.min(12,rnd+1);sand()};
 $('sx').onclick=()=>{let o={...g},lost=[];const kp=Object.keys(o).find(p=>o[p]==='Ke'),al=reach(o);if(kp&&al.has(kp)){lost.push('Ke');if(reach(o,kp).size===al.size-1)delete o[kp];else o[kp]='P'}for(let i=0;i<rnd;i++){const w=weak(o);if(!w.length)break;const p=w[Math.floor(Math.random()*w.length)];lost.push(eff(o,p));delete o[p]}pick='';
